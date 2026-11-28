@@ -1,0 +1,44 @@
+package zubia.camila.practicaautenticacionzubiac
+
+import android.os.Bundle
+import android.util.Log
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
+import zubia.camila.practicaautenticacionzubiac.navigation.NavigationWrapper
+import zubia.camila.practicaautenticacionzubiac.ui.theme.PracticaAutenticacionZubiaCTheme
+
+class MainActivity : ComponentActivity() {
+    private lateinit var navHostController: NavHostController
+    private lateinit var auth: FirebaseAuth
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        auth = Firebase.auth
+        enableEdgeToEdge()
+        setContent {
+            navHostController = rememberNavController()
+            PracticaAutenticacionZubiaCTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    NavigationWrapper(innerPadding, navHostController, auth)
+                }
+            }
+        }
+    }
+    override fun onStart() {
+        super.onStart()
+        val currentUser = auth.currentUser
+        if (currentUser != null) {
+            Log.i("aris", "Estoy logado")
+
+            auth.signOut()
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "684298070373",
+    "project_id": "practicaautenticacionzubiac",
+    "storage_bucket": "practicaautenticacionzubiac.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:684298070373:android:b7c9ad7b8f152b0775d98c",
+        "android_client_info": {
+          "package_name": "zubia.camila.practicaautenticacionzubiac"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBorMTnR_aZI7m6_GDsnZ3uDtM9V8sj4IE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -34,7 +34,7 @@ import zubia.camila.practicaautenticacionzubiac.ui.theme.SelectedField
 import zubia.camila.practicaautenticacionzubiac.ui.theme.UnselectedField
 
 @Composable
-fun LoginScreen(auth: FirebaseAuth) {
+fun LoginScreen(auth: FirebaseAuth,  navigateToHome:() -> Unit) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -57,6 +57,7 @@ fun LoginScreen(auth: FirebaseAuth) {
         Spacer(Modifier.height(48.dp))
         Button(onClick = { auth.signInWithEmailAndPassword(email, password).addOnCompleteListener{ task ->
                 if(task.isSuccessful){
+                    navigateToHome()
                     Log.i("aris", "LOGIN OK")
                 }else{
                     Log.i("aris", "LOGIN KO")
